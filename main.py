@@ -9,7 +9,7 @@ postfix_expressions = [
     "6 2 / 3 +",
     "5 8 + 3 -",
     "5 3 + 8 *",
-    "8 2 3 *  + 6 -"
+    "8 2 3 *  + 6 -",
     "5 3 8 * + 2 /",
     "8 2 + 3 6 * -",
     "5 3 + 8 2 / -"
@@ -30,11 +30,8 @@ infix_expressions = [
     "A + B * C - D / E",
     "A * ( B + C ) / D",
     "( A + B * C ) / ( D - E )",
-    "A + ( B - C) * D",
-    "( A + B * ( C - D ) ) / E  "
-
-  
-  
+    "A + ( B - C ) * D",
+    "( A + B * ( C - D ) ) / E"
 ]
 
 converter = InfixToPostfixConverter()

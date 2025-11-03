@@ -6,6 +6,7 @@ class InfixToPostfixConverter:
        self.precedence = {'+': 1, '-': 1, '*': 2, '/': 2}
 
     def convert(self, expression):
+        self.stack = Stack()
         output = []
         tokens = expression.split()
         for token in tokens:
@@ -16,6 +17,8 @@ class InfixToPostfixConverter:
             elif token == ')':
                 while not self.stack.is_empty() and self.stack.peek() != '(':
                     output.append(self.stack.pop())
+                if self.stack.is_empty():
+                    raise ValueError("Mismatched parentheses: no matching '(' found")
                 self.stack.pop() 
 
             else:
